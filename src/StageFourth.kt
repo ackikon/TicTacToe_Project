@@ -1,11 +1,13 @@
 fun checkCoordinates(): List<Int> {
 	do {
-		val (x, y) = readln().split(" ").map { it.toIntOrNull() }
-		if (x == null || y == null) println("You should enter numbers!")
-		else if (x !in 1..3 || y !in 1..3) println("Coordinates should be from 1 to 3!")
-		else return listOf(x, y)
+		val list = readln().split(" ").map { it.toIntOrNull() }
+		if (list.size != 2) println("You should enter only TWO numbers!")
+		else if (list.contains(null)) println("You should enter numbers!")
+		else if (list[0] !in 1..3 || list[1] !in 1..3) println("Coordinates should be from 1 to 3!")
+		else return listOf(list[0]!!, list[1]!!)
 	} while (true)
 }
+
 fun makeMove(grid: MutableList<MutableList<String>>) {
 	do {
 		val (x, y) = checkCoordinates()
@@ -17,5 +19,4 @@ fun makeMove(grid: MutableList<MutableList<String>>) {
 			break
 		}
 	} while (true)
-
 }
