@@ -1,15 +1,7 @@
-fun main() {
-    val list = readln().split("").toMutableList()
-        .also {
-            it.removeFirst()
-            it.removeLast()
-        }.map { it[0] }.toMutableList()
-
-    println(list)
-
+fun printGrid(list: List<List<String>>) {
     println("---------")
-    println("| ${list[0]} ${list[1]} ${list[2]} |")
-    println("| ${list[3]} ${list[4]} ${list[5]} |")
-    println("| ${list[6]} ${list[7]} ${list[8]} |")
+    println("| ${list[0][0]} ${list[0][1]} ${list[0][2]} |")
+    println("| ${list[1][0]} ${list[1][1]} ${list[1][2]} |")
+    println("| ${list[2][0]} ${list[2][1]} ${list[2][2]} |")
     println("---------")
 }

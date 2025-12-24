@@ -8,14 +8,15 @@ fun checkCoordinates(): List<Int> {
 	} while (true)
 }
 
-fun makeMove(grid: MutableList<MutableList<String>>) {
+fun makeMove(grid: List<MutableList<String>>) {
 	do {
 		val (x, y) = checkCoordinates()
 
 		if (grid[x - 1][y - 1] == "X" || grid[x - 1][y - 1] == "O") println("This cell is occupied! Choose another one!")
 		else {
 			grid[x - 1][y - 1] =
-				if (grid.sumOf { it.count { it == "X" } } >= grid.sumOf { it.count { it == "O" } }) "X" else "O"
+				if (grid.sumOf { it.count { it == "X" } } == 0 && grid.sumOf { it.count { it == "O" } } == 0) "X"
+				else if (grid.sumOf { it.count { it == "X" } } <= grid.sumOf { it.count { it == "O" } }) "X" else "O"
 			break
 		}
 	} while (true)
