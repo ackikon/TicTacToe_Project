@@ -15,10 +15,10 @@ fun main() {
     game@ while (true) {
         val gameGrid = listOf(grid[0].toMutableList(), grid[1].toMutableList(), grid[2].toMutableList())
         repeat(9) {
-            makeMove(gameGrid)
-            printGrid(gameGrid)
+            makeMove(gameGrid) // stage 4
+            printGrid(gameGrid) // stage 2
 
-            val result = checkWinner(listOf("X", "O"), gameGrid)
+            val result = checkWinner(listOf("X", "O"), gameGrid) // Stage 3
             if (result.contains("X")) {
                 println("X wins")
                 break@game
@@ -32,8 +32,10 @@ fun main() {
         break
     }
 
+/* stage 1 below xD */
 
-    /*val builder = StringBuilder("")
+/*
+    val builder = StringBuilder("")
     builder.append("X")
     val grid: List<List<String>> = listOf(listOf("a", "b", "c"), listOf("z", "x", "c"), listOf("q", "w", "e"))
     println(grid[0][0])
@@ -49,5 +51,6 @@ fun main() {
         i++
     }
     println(mutableGrid)
+
 */
 }
